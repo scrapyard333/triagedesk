@@ -1,4 +1,3 @@
-/* eslint-disable */
 // Captures the README screenshots from the live site.
 // Usage: SHOT_EMAIL=... SHOT_PASSWORD=... node scripts/screenshots.mjs
 import { chromium } from "playwright";
