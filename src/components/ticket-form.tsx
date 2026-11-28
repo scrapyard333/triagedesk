@@ -1,10 +1,10 @@
 "use client";
 
-import { useActionState, type ReactNode } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { CircleAlert, LoaderCircle } from "lucide-react";
 import { createTicket } from "@/app/dashboard/tickets/actions";
-import type { TicketFormState } from "@/lib/types";
+import type { TicketField, TicketFormState } from "@/lib/types";
 import { inputClass, primaryButtonClass } from "@/lib/ui";
 
 function Field({
@@ -38,8 +38,32 @@ export function TicketForm() {
     createTicket,
     {} as TicketFormState,
   );
-  const errors = state.fieldErrors ?? {};
+  // Remembers which fields were edited since the last server response, so
+  // their old error messages disappear while the person types.
+  const [edited, setEdited] = useState<{
+    source: TicketFormState;
+    fields: TicketField[];
+  }>({ source: state, fields: [] });
+
+  const editedFields = edited.source === state ? edited.fields : [];
+
+  function markEdited(field: TicketField) {
+    setEdited((current) => {
+      const base = current.source === state ? current.fields : [];
+      return {
+        source: state,
+        fields: base.includes(field) ? base : [...base, field],
+      };
+    });
+  }
+
   const values = state.values ?? {};
+  const errors: Partial<Record<TicketField, string>> = {};
+  for (const [key, message] of Object.entries(state.fieldErrors ?? {})) {
+    if (!editedFields.includes(key as TicketField)) {
+      errors[key as TicketField] = message;
+    }
+  }
 
   return (
     <form action={formAction} className="space-y-5" noValidate>
@@ -53,6 +77,7 @@ export function TicketForm() {
             id="customer_name"
             name="customer_name"
             defaultValue={values.customer_name}
+            onChange={() => markEdited("customer_name")}
             maxLength={120}
             required
             autoComplete="off"
@@ -75,6 +100,7 @@ export function TicketForm() {
             name="customer_email"
             type="email"
             defaultValue={values.customer_email}
+            onChange={() => markEdited("customer_email")}
             required
             autoComplete="off"
             placeholder="sara@example.com"
@@ -92,6 +118,7 @@ export function TicketForm() {
           id="subject"
           name="subject"
           defaultValue={values.subject}
+          onChange={() => markEdited("subject")}
           maxLength={200}
           required
           autoComplete="off"
@@ -107,6 +134,7 @@ export function TicketForm() {
           id="body"
           name="body"
           defaultValue={values.body}
+          onChange={() => markEdited("body")}
           maxLength={8000}
           required
           rows={7}
