@@ -1,0 +1,13 @@
+Subject,Message,Customer Email,Customer Name
+Two charges on my card,"I see two payments for the same plan. Please fix this today.",usman.t@demo.example.com,Usman Tariq
+Cannot log in,"The login page says invalid password, but I just reset it.",ayesha@demo.example.com,Ayesha Khan
+Dark mode request,Would love a dark theme for the mobile app.,daniel@demo.example.com,Daniel Smith
+Invoice has wrong name,"Our invoice shows the old company name, we need a corrected copy.",bilal@demo.example.com,Bilal Ahmed
+,This row has no subject,missing.subject@demo.example.com,No Subject
+Refund not received,I cancelled last week and have no refund yet.,,No Email
+Broken email example,This row has an invalid email address.,not-an-email,Bad Email
+Export my data,"Where can I export all my records, in a file?",sophie@demo.example.com,
+"App crashes, then restarts","Every time I upload a photo (JPG), the app closes.",omar@demo.example.com,Omar Farooq
+Formula test,"=HYPERLINK(""http://example.com"")",formula@demo.example.com,Formula Test
+Urdu message,مجھے اپنا پاس ورڈ ری سیٹ کرنا ہے لیکن ای میل نہیں آ رہی۔,urdu@demo.example.com,Hira Noor
+Site down for whole team,Nobody can log in since this morning. Client demo in one hour.,emily@demo.example.com,Emily Chen
