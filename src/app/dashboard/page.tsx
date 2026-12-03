@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Inbox, Plus, SearchX, Sparkles } from "lucide-react";
@@ -114,7 +115,7 @@ export default async function DashboardPage({
         ))}
       </div>
 
-      <TriageBanner />
+      <Suspense fallback={null}><TriageBanner /></Suspense>
 
       {error ? (
         <p

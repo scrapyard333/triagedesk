@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileUp, Inbox } from "lucide-react";
+import { FileUp, Inbox, Link2 } from "lucide-react";
 
 const items = [
   {
@@ -18,6 +18,12 @@ const items = [
     icon: FileUp,
     isActive: (path: string) => path.startsWith("/dashboard/import"),
   },
+  {
+    href: "/dashboard/settings/intake",
+    label: "Intake forms",
+    icon: Link2,
+    isActive: (path: string) => path.startsWith("/dashboard/settings"),
+  },
 ];
 
 export function DashboardNav() {
@@ -31,6 +37,7 @@ export function DashboardNav() {
           <Link
             key={href}
             href={href}
+            aria-label={label}
             aria-current={active ? "page" : undefined}
             className={`inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium transition ${
               active
@@ -39,7 +46,7 @@ export function DashboardNav() {
             }`}
           >
             <Icon className="size-4" aria-hidden="true" />
-            {label}
+            <span className="hidden sm:inline">{label}</span>
           </Link>
         );
       })}
