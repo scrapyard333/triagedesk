@@ -4,6 +4,7 @@ import { Inbox, Plus, SearchX, Sparkles } from "lucide-react";
 import { DashboardCharts } from "@/components/dashboard-charts";
 import { RetryTriageForm } from "@/components/retry-triage-form";
 import { TicketFilters } from "@/components/ticket-filters";
+import { TriageBanner } from "@/components/triage-banner";
 import { TriageBadges } from "@/components/triage-badges";
 import {
   buildStats,
@@ -112,6 +113,8 @@ export default async function DashboardPage({
           </div>
         ))}
       </div>
+
+      <TriageBanner />
 
       {error ? (
         <p

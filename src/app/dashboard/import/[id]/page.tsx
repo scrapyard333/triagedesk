@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 import { FailedRowsDownload } from "@/components/failed-rows-download";
+import { TriageQueuePanel } from "@/components/triage-queue-panel";
 import { createClient } from "@/lib/supabase/server";
+import { queueStatus } from "@/lib/triage-status";
 
 export const metadata: Metadata = { title: "Import details" };
 
@@ -71,28 +73,23 @@ export default async function ImportDetailPage({
 
   const record = data as ImportRecord;
 
-  const [errorsResult, pendingResult] = await Promise.all([
+  const [errorsResult, queue] = await Promise.all([
     supabase
       .from("import_errors")
       .select("row_number, reason, raw")
       .eq("import_id", id)
       .order("row_number", { ascending: true })
       .limit(SHOWN_ERRORS),
-    supabase
-      .from("tickets")
-      .select("id", { count: "exact", head: true })
-      .eq("import_id", id)
-      .is("triaged_at", null),
+    queueStatus(supabase, id),
   ]);
 
   const errors = (errorsResult.data ?? []) as ErrorRecord[];
-  const pending = pendingResult.count ?? 0;
 
   const stats = [
     { label: "Rows in file", value: record.total_rows },
     { label: "Tickets created", value: record.success_count },
     { label: "Failed rows", value: record.failed_count },
-    { label: "Waiting for AI", value: pending },
+    { label: "Waiting for AI", value: queue.pending + queue.failed },
   ];
 
   return (
@@ -144,6 +141,13 @@ export default async function ImportDetailPage({
         </p>
       )}
 
+      <TriageQueuePanel {...queue} importId={id} />
+      {queue.pending === 0 && queue.failed === 0 && record.success_count > 0 && (
+        <p className="rounded-xl bg-success/10 px-4 py-3 text-sm text-success">
+          All imported tickets have been triaged by AI.
+        </p>
+      )}
+
       <section className="rounded-card border bg-surface p-6 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-semibold">Failed rows</h2>
@@ -191,12 +195,6 @@ export default async function ImportDetailPage({
           </>
         )}
       </section>
-
-      <p className="text-sm text-muted">
-        {pending > 0
-          ? "Imported tickets are waiting for AI triage. Open a ticket and use Run AI triage for now. Batch triage with a progress bar comes next."
-          : "All imported tickets have been triaged."}
-      </p>
     </div>
   );
 }

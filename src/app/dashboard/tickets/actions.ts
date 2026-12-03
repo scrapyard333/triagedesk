@@ -3,12 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { DAILY_TRIAGE_LIMIT } from "@/lib/ai/limits";
 import { triageTicket } from "@/lib/ai/triage";
 import { createClient } from "@/lib/supabase/server";
 import type { TicketField, TicketFormState } from "@/lib/types";
-
-// Protects your free AI quota: each user gets this many AI triages per day.
-const DAILY_TRIAGE_LIMIT = 25;
 
 type Db = Awaited<ReturnType<typeof createClient>>;
 
